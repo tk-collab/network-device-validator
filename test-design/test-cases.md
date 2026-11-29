@@ -21,6 +21,7 @@ The input is a string representing a port number, except for TC-007, where the t
 | TC-008 | REQ-006 | `"44A3"` | `INVALID` | Verify that an input containing an uppercase English letter is rejected. |
 | TC-009 | REQ-006 | `"44a3"` | `INVALID` | Verify that an input containing a lowercase English letter is rejected. |
 | TC-010 | REQ-006 | `"44#3"` | `INVALID` | Verify that an input containing a symbol is rejected. |
+| TC-011 | REQ-003 | `"4294967297"` | `INVALID` | Verify that an input greater than 4294967295 is rejected
 
 ## 2. Notes
 

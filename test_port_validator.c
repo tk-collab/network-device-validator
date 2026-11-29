@@ -81,6 +81,6 @@ int main(void)
     RUN_TEST(test_port_number_lowercase_letter_is_invalid);
     RUN_TEST(test_port_number_symbol_is_invalid);
     RUN_TEST(test_port_number_large_numeric_value_is_invalid);
-    
+
     return UNITY_END();
 }
