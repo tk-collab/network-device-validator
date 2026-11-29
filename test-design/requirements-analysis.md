@@ -48,6 +48,10 @@ The following items are not defined in the specification. The expected behavior 
 - Verify that an input containing a lowercase alphabetic character (`a`–`z`) is considered invalid.
 - Verify that an input containing a symbol is considered invalid.
 
+### REQ-007: Inputs with leading or trailing space are considered invalid (Not removed automatically to be allowed)
+
+### REQ-008: Inputs with full width digits are considered invalid
+
 ## 3. Analysis Notes
 
 - An empty string, `""`, is a string that exists but has a length of zero.

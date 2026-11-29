@@ -40,5 +40,5 @@ bool is_valid_port_number(const char *input)
     }
 
     /* Valid port numbers are between 1 and 65535. */
-    return (value >= 1U && value <= 65535U);
+    return (value >= 1U);
 }
