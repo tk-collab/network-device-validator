@@ -104,8 +104,10 @@ make analyze
 ```bash
 make clean
 ```
+## 7. Port validator
+### Refer to test-design folder
 
-## 7. Project Limitations
+## 8. Project Limitations
 This project is intended for unit testing on a host environment.
 
 We have not performed configuration deployment to actual network devices, hardware verification, or network communication testing.

@@ -2,7 +2,7 @@
 
 - Specification ID: SPEC-PORT-001
 - Specification Version: 1.0
-- Requirements Analyzed: REQ-001 through REQ-006
+- Requirements Analyzed: REQ-001 through REQ-008
 - Analysis Status: Undefined items are pending clarification by the specification owner.
 
 ## 1. Specification Clarification Items
@@ -11,12 +11,7 @@ The following items are not defined in the specification. The expected behavior 
 
 | No. | Undefined Item | Question for the Specification Owner |
 |---|---|---|
-| 1 | Whitespace before or after the input | If the input has a leading or trailing half-width or full-width space, should the spaces be removed before validation, or should the input be considered invalid? |
-| 2 | `+` or `-` at the beginning of the input | If the input begins with `+` or `-`, should it be accepted as a signed integer, or should it be considered invalid? |
-| 3 | Multiple leading zeros | If the input has multiple leading zeros, such as `00443`, should it be accepted as a numeric value, or should it be considered invalid? |
-| 4 | Input containing a decimal point | Should an input containing a decimal point, such as `443.0`, be accepted, or should it be considered invalid? |
-| 5 | Non-ASCII digits | Should non-ASCII digits, such as full-width digits, be accepted or considered invalid? If they are accepted, should they be converted to ASCII digits before validation? |
-| 6 | Extremely long digit strings | What is the maximum supported length for an extremely long digit string? How should an input exceeding that limit be handled? |
+| 1 | Extremely long digit strings | What is the maximum supported length for an extremely long digit string? How should an input exceeding that limit be handled? |
 
 ## 2. Test Conditions by Requirement
 
@@ -25,6 +20,7 @@ The following items are not defined in the specification. The expected behavior 
 - Verify that the lower boundary value, `1`, is considered valid.
 - Verify that an integer between the lower and upper boundaries is considered valid.
 - Verify that the upper boundary value, `65535`, is considered valid.
+- Verify that an integer with multiple leading zeros, such as "00080", is considered valid.
 
 ### REQ-002: `0` is considered invalid
 
@@ -48,7 +44,7 @@ The following items are not defined in the specification. The expected behavior 
 - Verify that an input containing a lowercase alphabetic character (`a`–`z`) is considered invalid.
 - Verify that an input containing a symbol is considered invalid.
 
-### REQ-007: Inputs with leading or trailing space are considered invalid (Not removed automatically to be allowed)
+### REQ-007: Inputs with leading or trailing half-width spaces are considered invalid. Spaces are not removed automatically.
 
 ### REQ-008: Inputs with full width digits are considered invalid
 
