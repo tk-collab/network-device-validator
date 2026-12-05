@@ -1,5 +1,6 @@
 #include "port_validator.h"
 #include <stddef.h>
+#include <stdbool.h>
 /*
  * Temporary TDD stub:
  * This intentionally returns false for every input so that the first
