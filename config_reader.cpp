@@ -29,6 +29,14 @@ load_config(const std::string& filename)
         const std::string key = line.substr(0, delimiter);
         const std::string value = line.substr(delimiter + 1);
 
+        if (value.empty()) {
+            throw std::runtime_error("Empty config value: " + key);
+        }
+
+        if (config.find(key) != config.end()) {
+            throw std::runtime_error("Duplicate config key: " + key);
+        }
+
         config[key] = value;
     }
 
