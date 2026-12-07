@@ -22,7 +22,7 @@ int main()
     }
 
     try {
-        const auto config = load_config("config_empty_value.txt");
+        const auto config = load_config("config_whitespace.txt");
 
         std::cout << "\nConfiguration file loading: PASS\n";
 

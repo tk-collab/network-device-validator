@@ -2,6 +2,33 @@
 
 #include <fstream>
 #include <stdexcept>
+#include <algorithm>
+#include <cctype>
+
+static std::string trim(const std::string& text)
+{
+    const auto first = std::find_if_not(
+        text.begin(),
+        text.end(),
+        [](unsigned char ch) {
+            return std::isspace(ch);
+        }
+    );
+
+    const auto last = std::find_if_not(
+        text.rbegin(),
+        text.rend(),
+        [](unsigned char ch) {
+            return std::isspace(ch);
+        }
+    ).base();
+
+    if (first >= last) {
+        return "";
+    }
+
+    return std::string(first, last);
+}
 
 std::map<std::string, std::string>
 load_config(const std::string& filename)
@@ -16,18 +43,24 @@ load_config(const std::string& filename)
     std::string line;
 
     while (std::getline(file, line)) {
+        line = trim(line);
+
         if (line.empty()) {
             continue;
         }
 
         const std::size_t delimiter = line.find('=');
 
-        if (delimiter == std::string::npos || delimiter == 0) {
+        if (delimiter == std::string::npos) {
             throw std::runtime_error("Invalid config line: " + line);
         }
 
-        const std::string key = line.substr(0, delimiter);
-        const std::string value = line.substr(delimiter + 1);
+        const std::string key = trim(line.substr(0, delimiter));
+        const std::string value = trim(line.substr(delimiter + 1));
+
+        if (key.empty()) {
+            throw std::runtime_error("Empty config key");
+        }
 
         if (value.empty()) {
             throw std::runtime_error("Empty config value: " + key);
@@ -39,6 +72,5 @@ load_config(const std::string& filename)
 
         config[key] = value;
     }
-
     return config;
 }
