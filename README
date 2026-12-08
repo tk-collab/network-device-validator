@@ -1,16 +1,18 @@
 ## 1. Overview
 
-This is a program written in C that verifies the validity of VLAN and port configurations on network devices.
-We have implemented unit tests using Unity (ThrowTheSwitch) to perform boundary value analysis, edge-case testing, and code coverage measurement.
+This project is a C/C++ application for reading and validating network device configuration data.
+
+The C components validate VLAN and port configurations. The C++ components parse a key-value configuration file and call the C port validator. Unity is used for C unit testing, including boundary value analysis, edge-case testing, and code coverage measurement.
 
 ## 2. Development Environment
 
 | Item | Details |
 |---|---|
-| Programming Language | C |
+| Programming Languages | C and C++ |
 | C Standard | C11 |
+| C++ Standard | C++11 |
 | Compiler | GCC 16.2.0 |
-| Testing Framework | Unity |
+| C Testing Framework | Unity |
 | Development Environment | MSYS2 UCRT64 |
 | Code Coverage Measurement | gcov |
 
@@ -19,7 +21,7 @@ Unity commit: 54f864c
 ## 3. Implemented Features
 
 ### VLAN ID Validation
-- Valid VLAN ID range: 1â€?4094
+- Valid VLAN ID range: 1â€“4094
 - Validation of multiple VLAN IDs using an array
 - Referencing array elements using pointers
 - NULL pointer check
@@ -33,14 +35,40 @@ Unity commit: 54f864c
 ### Port Configuration Validation
 - Managing port modes using enums
 - ACCESS mode: Specify one VLAN ID
-- TRUNK mode: Specify 1â€?16 VLAN IDs
+- TRUNK mode: Specify 1â€“16 VLAN IDs
 - Rejecting undefined port modes
 
-*The port configuration rules are learning specifications defined for this project.
+*The port configuration rules are learning specifications defined for this project.*
 
-## 4. Test Design
+### Port Number Validation
+- Accepts port numbers from 1 to 65535
+- Rejects NULL and empty input
+- Accepts ASCII digits only
+- Rejects values outside the valid range and prevents integer overflow
 
-We use Unity to automatically run unit tests.
+## 4. C++ Configuration File Parsing and C/C++ Interoperability
+
+### Configuration File Parsing
+The C++ configuration reader (config_reader.cpp) reads key-value pairs from a text file.
+
+- Reads configuration lines using std::getline
+- Splits each line at the equals-sign delimiter
+- Trims leading and trailing whitespace
+- Skips blank lines
+- Rejects lines without a delimiter
+- Rejects empty keys and empty values
+- Detects duplicate keys using std::map
+
+### C/C++ Interoperability
+The C port validation function is exposed to C++ through an extern "C" declaration in port_validator.h.
+
+The integration program (cpp_interop_test.cpp) loads the configuration file, retrieves the port value, and passes it to the C function is_valid_port_number().
+
+The integration check has been run with a valid port value (443) and an invalid port value (70000). The valid value is accepted, and the invalid value is rejected.
+
+## 5. Test Design
+
+We use Unity to automatically run C unit tests.
 
 Main Test Criteria:
 - Normal and abnormal cases
@@ -51,7 +79,9 @@ Main Test Criteria:
 - Array capacity limits and overflows
 - ACCESS / TRUNK conditional branching
 
-## 5. Test Results
+## 6. Test Results
+
+### C Unit Tests
 
 | Item | Result |
 |---|---:|
@@ -72,42 +102,40 @@ Measurement results using GCC gcov:
 
 Target: config_validator.c
 
-*Note: 100% coverage does not guarantee that the program is free of defects.
+*Note: 100% coverage does not guarantee that the program is free of defects.*
 
-### Static analyzer
-```bash
-gcc -std=c11 -Wall -Wextra -fanalyzer -I. -c config_validator.c -o config_validator_analyzer.o
-```
-Confirmed nothing is displayed.
+### Static Analyzer
 
-## 6. Build and Test
-GNU Make is used to automate the build, testing,
-coverage measurement, and static analysis processes.
+    gcc -std=c11 -Wall -Wextra -fanalyzer -I. -c config_validator.c -o config_validator_analyzer.o
+
+Confirmed that the command produces no diagnostic output.
+
+## 7. Build and Test
+
+GNU Make is used to automate the existing C build, testing, coverage measurement, and static analysis processes.
 
 ### Build
-```bash
-make
-```
+
+    make
+
 ### Run Unit Tests
-```bash
-make test
-```
+
+    make test
+
 ### Code Coverage
-```bash
-make coverage
-```
+
+    make coverage
+
 ### Static Analysis
-```bash
-make analyze
-```
+
+    make analyze
+
 ### Clean Generated Files
-```bash
-make clean
-```
-## 7. Port validator
-### Refer to test-design folder
+
+    make clean
 
 ## 8. Project Limitations
-This project is intended for unit testing on a host environment.
 
-We have not performed configuration deployment to actual network devices, hardware verification, or network communication testing.
+This project is currently intended for validation and testing in a host environment.
+
+It has not been used to deploy configurations to actual network devices. Hardware verification and network communication testing have not been performed. The C++ configuration parser and C/C++ integration check are currently demonstrated by the integration program; a separate automated C++ unit-test suite and a production CLI are not yet included.
