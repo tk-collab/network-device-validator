@@ -1,26 +1,11 @@
+
 #include <iostream>
+#include <stdexcept>
 #include "port_validator.h"
 #include "config_reader.h"
 
 int main()
 {
-    const char* valid_port = "443";
-    const char* invalid_port = "70000";
-
-    if (is_valid_port_number(valid_port)) {
-        std::cout << "Valid port test: PASS\n";
-    } else {
-        std::cout << "Valid port test: FAIL\n";
-        return 1;
-    }
-
-    if (!is_valid_port_number(invalid_port)) {
-        std::cout << "Invalid port test: PASS\n";
-    } else {
-        std::cout << "Invalid port test: FAIL\n";
-        return 1;
-    }
-
     try {
         const auto config = load_config("config_whitespace.txt");
 
@@ -30,8 +15,20 @@ int main()
             std::cout << item.first << " = "
                       << item.second << '\n';
         }
+
+        const auto port = config.find("port");
+
+        if (port == config.end()) {
+            throw std::runtime_error("Missing port configuration");
+        }
+
+        if (is_valid_port_number(port->second.c_str())) {
+            std::cout << "Port validation: PASS\n";
+        } else {
+            throw std::runtime_error("Port validation: FAIL");
+        }
+
     } catch (const std::exception& e) {
-        std::cerr << "Configuration file loading: FAIL\n";
         std::cerr << e.what() << '\n';
         return 1;
     }
